@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قطرة وفاء</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Noto+Kufi+Arabic:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { font-family: 'Noto Kufi Arabic', sans-serif; }
+    .font-amiri { font-family: 'Amiri', serif; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .progress-fill { transition: width 0.8s ease-in-out; }
+    .nav-item.active-nav { color: var(--primary-action); border-bottom: 2px solid var(--primary-action); }
+    .fade-in { animation: fadeIn 0.5s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 8px rgba(30,100,160,0.3); } 50% { box-shadow: 0 0 20px rgba(30,100,160,0.5); } }
+    .pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+    @keyframes ripple { 0% { transform: scale(0.8); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+    .memorial-frame::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-action);
+      animation: ripple 3s ease-out infinite;
+    }
+    :root {
+      --bg-color: #F0F4F8;
+      --surface-color: #FFFFFF;
+      --text-color: #1A2B3C;
+      --primary-action: #1E64A0;
+      --secondary-action: #5A8FB4;
+    }
+    .wave-divider {
+      width: 100%;
+      height: 40px;
+      background: var(--surface-color);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {}
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full" style="background-color: var(--bg-color); color: var(--text-color);">
+  <div id="app-wrapper" class="h-full w-full overflow-auto flex flex-col" style="max-width: 480px; margin: 0 auto; background: var(--bg-color);">
+   <!-- Top Nav -->
+   <nav id="main-nav" class="sticky top-0 z-50 flex justify-around items-center py-2 px-1 shadow-sm" style="background: var(--surface-color); border-bottom: 1px solid #e2e8f0;">
+    <button onclick="navigateTo('home')" class="nav-item active-nav text-xs font-medium py-2 px-2 transition-all" style="border: none; background: none; cursor: pointer;"> <i data-lucide="home" style="width:18px;height:18px;margin:0 auto 2px;display:block;"></i> الرئيسية </button> <button onclick="navigateTo('about')" class="nav-item text-xs font-medium py-2 px-2 transition-all" style="border: none; background: none; cursor: pointer; color: var(--secondary-action);"> <i data-lucide="info" style="width:18px;height:18px;margin:0 auto 2px;display:block;"></i> عن المشروع </button> <button onclick="navigateTo('contribute')" class="nav-item text-xs font-medium py-2 px-2 transition-all" style="border: none; background: none; cursor: pointer; color: var(--secondary-action);"> <i data-lucide="heart-handshake" style="width:18px;height:18px;margin:0 auto 2px;display:block;"></i> المساهمة </button>
+   </nav><!-- PAGE: HOME -->
+   <div id="page-home" class="page active fade-in flex-1">
+    <!-- Hero -->
+    <div class="relative overflow-hidden py-10 px-6 text-center" style="background: linear-gradient(135deg, var(--primary-action) 0%, #2B7CB8 50%, var(--secondary-action) 100%);">
+     <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%2230%22 fill=%22none%22 stroke=%22white%22 stroke-width=%220.5%22/></svg>'); background-size: 80px;"></div><!-- Memorial Photo -->
+     <div class="relative mx-auto mb-5 memorial-frame" style="width: 130px; height: 130px;">
+      <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden" style="background: linear-gradient(135deg, #d4e4f0, #e8f0f8); border: 3px solid rgba(255,255,255,0.7);">
+       <svg viewbox="0 0 130 130" width="130" height="130" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+         <lineargradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#b8d4e8" />
+          <stop offset="100%" style="stop-color:#7fafc4" />
+         </lineargradient>
+        </defs> <circle cx="65" cy="50" r="26" fill="url(#pg)" opacity="0.8" /> <ellipse cx="65" cy="105" rx="35" ry="28" fill="url(#pg)" opacity="0.6" /> <text x="65" y="135" text-anchor="middle" fill="#4a7a96" font-size="7" font-family="Noto Kufi Arabic">
+         صورة الشهيد
+        </text>
+       </svg>
+      </div>
+     </div>
+     <h1 id="hero-title" class="font-amiri text-xl font-bold leading-relaxed mb-3" style="color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">قطرة وفاء للشهيد<br>
+       د. محمد أحمد محمد علي الصديق</h1>
+     <p class="text-sm leading-relaxed opacity-90" style="color: #e8f0f8;">﴿ وَمَن أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا ﴾</p>
+    </div>
+    <div class="wave-divider" style="margin-top: -1px;"></div><!-- Introduction -->
+    <div class="px-5 py-6">
+     <div class="rounded-2xl p-5 mb-5 shadow-sm" style="background: var(--surface-color);">
+      <div class="flex items-center gap-2 mb-3">
+       <i data-lucide="feather" style="width:18px;height:18px;color:var(--primary-action);"></i>
+       <h2 class="font-bold text-base" style="color: var(--primary-action);">عن الشهيد</h2>
+      </div>
+      <p id="intro-text" class="text-sm leading-loose" style="color: var(--text-color); opacity: 0.85;">د. محمد أحمد محمد علي الصديق — رجلٌ عاش حياته في خدمة الناس، وأنار دروبهم بعلمه وإنسانيته. كان طبيبًا رحيمًا وإنسانًا نبيلًا، بذل حياته من أجل الآخرين. نُقدّم هذا المشروع وفاءً لروحه الطاهرة، ليبقى أثره الطيب جاريًا في كل قطرة ماء تروي عطشانًا.</p>
+     </div><!-- Contribute Button -->
+     <div class="rounded-2xl p-5 shadow-sm" style="background: var(--surface-color);"><button onclick="navigateTo('contribute')" class="w-full py-3 rounded-xl text-white font-medium text-sm transition-all active:scale-95" style="background: linear-gradient(135deg, var(--primary-action), var(--secondary-action)); border: none; cursor: pointer;"> <i data-lucide="heart" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-left:6px;"></i> ساهم الآن </button>
+     </div>
+    </div>
+   </div><!-- PAGE: ABOUT -->
+   <div id="page-about" class="page fade-in flex-1">
+    <div class="px-5 py-6">
+     <!-- Header -->
+     <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full mb-3" style="background: linear-gradient(135deg, var(--primary-action), var(--secondary-action));">
+       <i data-lucide="droplets" style="width:28px;height:28px;color:#fff;"></i>
+      </div>
+      <h1 class="font-amiri text-xl font-bold" style="color: var(--primary-action);">عن المشروع</h1>
+     </div><!-- Why Water -->
+     <div class="rounded-2xl p-5 mb-4 shadow-sm" style="background: var(--surface-color);">
+      <div class="flex items-center gap-2 mb-3">
+       <i data-lucide="droplet" style="width:18px;height:18px;color:var(--primary-action);"></i>
+       <h2 class="font-bold text-sm" style="color: var(--primary-action);">لماذا بئر ماء؟</h2>
+      </div>
+      <p class="text-sm leading-loose" style="opacity:0.85;">الماء هو أساس الحياة، وحفر بئر ماء هو من أعظم الصدقات الجارية. يهدف هذا المشروع إلى توفير مصدر مياه نظيفة لمجتمع محتاج، ليكون صدقة جارية على روح الشهيد الدكتور محمد أحمد محمد علي الصديق.</p>
+     </div><!-- Impact -->
+     <div class="rounded-2xl p-5 mb-4 shadow-sm" style="background: var(--surface-color);">
+      <div class="flex items-center gap-2 mb-3">
+       <i data-lucide="users" style="width:18px;height:18px;color:var(--primary-action);"></i>
+       <h2 class="font-bold text-sm" style="color: var(--primary-action);">أثر المياه النظيفة</h2>
+      </div>
+      <p class="text-sm leading-loose mb-3" style="opacity:0.85;">توفير المياه النظيفة يُحدث تحولًا جذريًا في حياة المجتمعات. يقلل من الأمراض، ويمنح الأطفال فرصة التعلم بدلاً من قطع مسافات طويلة لجلب الماء، ويُعيد الكرامة لأسر بأكملها.</p>
+      <div class="grid grid-cols-3 gap-3 text-center">
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <div class="text-2xl mb-1">
+         💧
+        </div>
+        <p class="text-xs font-medium">مياه نظيفة</p>
+       </div>
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <div class="text-2xl mb-1">
+         🏥
+        </div>
+        <p class="text-xs font-medium">صحة أفضل</p>
+       </div>
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <div class="text-2xl mb-1">
+         📚
+        </div>
+        <p class="text-xs font-medium">تعليم الأطفال</p>
+       </div>
+      </div>
+     </div><!-- Tribute -->
+     <div class="rounded-2xl p-5 mb-4 shadow-sm" style="background: linear-gradient(135deg, var(--primary-action), var(--secondary-action)); color: #fff;">
+      <div class="flex items-center gap-2 mb-3">
+       <i data-lucide="star" style="width:18px;height:18px;color:#fff;"></i>
+       <h2 class="font-bold text-sm">في ذكراه</h2>
+      </div>
+      <p class="text-sm leading-loose opacity-95">اخترنا مشروع بئر الماء لأنه يعكس جوهر ما عاش من أجله الشهيد — العطاء المستمر والأثر الباقي. كما كان يسقي الناس بعلمه ورحمته، نسعى لأن يبقى عطاؤه جاريًا بماء يروي العطاش ويحيي الأرض.</p>
+     </div><!-- Symbolic images -->
+     <div class="rounded-2xl overflow-hidden mb-4 shadow-sm" style="background: var(--surface-color);">
+      <div class="grid grid-cols-2 gap-px" style="background: #e2e8f0;">
+       <div class="aspect-square flex flex-col items-center justify-center p-4" style="background: linear-gradient(135deg, #d4eaf8, #b8d4e8);">
+        <svg width="50" height="50" viewbox="0 0 50 50"><circle cx="25" cy="20" r="8" fill="#1E64A0" opacity="0.6" /><path d="M10 40 Q25 25 40 40" stroke="#1E64A0" fill="none" stroke-width="2" opacity="0.5" /><path d="M15 42 Q25 32 35 42" stroke="#1E64A0" fill="#1E64A0" opacity="0.2" />
+        </svg>
+        <p class="text-xs mt-2 font-medium" style="color:var(--primary-action);">بئر ماء</p>
+       </div>
+       <div class="aspect-square flex flex-col items-center justify-center p-4" style="background: linear-gradient(135deg, #e8f0d4, #d4e8c4);">
+        <svg width="50" height="50" viewbox="0 0 50 50"><circle cx="18" cy="22" r="6" fill="#3a7a3a" opacity="0.5" /><circle cx="32" cy="22" r="6" fill="#3a7a3a" opacity="0.5" /><circle cx="25" cy="18" r="6" fill="#3a7a3a" opacity="0.6" /><rect x="23" y="24" width="4" height="14" rx="2" fill="#6a4a2a" opacity="0.5" />
+        </svg>
+        <p class="text-xs mt-2 font-medium" style="color:#3a7a3a;">حياة جديدة</p>
+       </div>
+       <div class="aspect-square flex flex-col items-center justify-center p-4" style="background: linear-gradient(135deg, #f0e8d4, #e8dcc4);">
+        <div class="text-4xl">
+         🤲
+        </div>
+        <p class="text-xs mt-2 font-medium" style="color:#8a6a3a;">صدقة جارية</p>
+       </div>
+       <div class="aspect-square flex flex-col items-center justify-center p-4" style="background: linear-gradient(135deg, #d4e0f0, #c4d4e8);">
+        <div class="text-4xl">
+         🌍
+        </div>
+        <p class="text-xs mt-2 font-medium" style="color:var(--primary-action);">أثر مستدام</p>
+       </div>
+      </div>
+     </div><button onclick="navigateTo('contribute')" class="w-full py-3 rounded-xl text-white font-medium text-sm transition-all active:scale-95 mb-4" style="background: linear-gradient(135deg, var(--primary-action), var(--secondary-action)); border: none; cursor: pointer;"> <i data-lucide="heart" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-left:6px;"></i> ساهم في المشروع </button>
+    </div>
+   </div><!-- PAGE: CONTRIBUTE -->
+   <div id="page-contribute" class="page fade-in flex-1">
+    <div class="px-5 py-6">
+     <!-- Header -->
+     <div class="text-center mb-6">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full mb-3" style="background: linear-gradient(135deg, var(--primary-action), var(--secondary-action));">
+       <i data-lucide="heart-handshake" style="width:28px;height:28px;color:#fff;"></i>
+      </div>
+      <h1 class="font-amiri text-xl font-bold" style="color: var(--primary-action);">طرق المساهمة</h1>
+      <p class="text-xs mt-2" style="color: var(--secondary-action);">ساهم معنا في إحياء ذكرى الشهيد بصدقة جارية</p>
+     </div><!-- Bank Details -->
+     <div class="rounded-2xl p-5 mb-4 shadow-sm" style="background: var(--surface-color);">
+      <div class="flex items-center gap-2 mb-4">
+       <i data-lucide="landmark" style="width:18px;height:18px;color:var(--primary-action);"></i>
+       <h2 class="font-bold text-sm" style="color: var(--primary-action);">التحويل البنكي</h2>
+      </div>
+      <div class="space-y-3">
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <p class="text-xs mb-1" style="color: var(--secondary-action);">البنك</p>
+        <p class="font-bold text-sm">بنك الخرطوم</p>
+       </div>
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <p class="text-xs mb-1" style="color: var(--secondary-action);">رقم الحساب</p>
+        <p id="account-number" class="font-bold text-sm tracking-wider" dir="ltr">1414668</p>
+       </div>
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <p class="text-xs mb-1" style="color: var(--secondary-action);">اسم صاحب الحساب</p>
+        <p id="account-holder" class="font-bold text-sm">محمد مهدي أحمد مهدي</p>
+       </div>
+       <div class="rounded-xl p-3" style="background: var(--bg-color);">
+        <p class="text-xs mb-1" style="color: var(--secondary-action);">الفرع</p>
+        <p class="font-bold text-sm">الجمهورية</p>
+       </div>
+      </div><!-- Copy button --> <button id="copy-btn" onclick="copyAccountNumber()" class="w-full mt-4 py-2.5 rounded-xl text-sm font-medium transition-all active:scale-95" style="background: var(--bg-color); color: var(--primary-action); border: 1.5px solid var(--primary-action); cursor: pointer;"> <i data-lucide="copy" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-left:4px;"></i> نسخ رقم الحساب </button>
+     </div><!-- Share -->
+     <div class="rounded-2xl p-5 mb-4 shadow-sm" style="background: linear-gradient(135deg, var(--primary-action), var(--secondary-action)); color: #fff;">
+      <div class="flex items-center gap-2 mb-3">
+       <i data-lucide="share-2" style="width:18px;height:18px;color:#fff;"></i>
+       <h2 class="font-bold text-sm">شارك المشروع</h2>
+      </div>
+      <p class="text-sm leading-loose opacity-95 mb-1">إن لم تستطع المساهمة ماليًا، فشارك هذا المشروع مع من حولك. فربّ مشاركة تصل لمن يُتمّ هذا الخير. الدال على الخير كفاعله.</p>
+     </div><!-- Dua -->
+     <div class="rounded-2xl p-4 mb-4 text-center" style="background: var(--surface-color); border: 1px dashed var(--secondary-action);">
+      <p class="font-amiri text-sm leading-loose" style="color: var(--primary-action);">🤲 اللهم اجعل هذا العمل صدقة جارية في ميزان حسنات الشهيد<br>
+        د. محمد أحمد محمد علي الصديق</p>
+     </div><button onclick="navigateTo('home')" class="w-full py-3 rounded-xl font-medium text-sm transition-all active:scale-95 mb-4" style="background: var(--surface-color); color: var(--primary-action); border: 1.5px solid var(--primary-action); cursor: pointer;"> <i data-lucide="arrow-right" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-left:6px;"></i> العودة للرئيسية </button>
+    </div>
+   </div><!-- Footer -->
+   <footer class="text-center py-4 px-4 mt-auto" style="background: var(--surface-color); border-top: 1px solid #e2e8f0;">
+    <p class="text-xs" style="color: var(--secondary-action);">صدقة جارية على روح الشهيد د. محمد أحمد محمد علي الصديق — رحمه الله</p>
+   </footer>
+  </div>
+  <script>
+  // Default config
+  const defaultConfig = {
+    site_title: 'قطرة وفاء للشهيد\nد. محمد أحمد محمد علي الصديق',
+    collected_amount: '150000',
+    total_amount: '500000',
+    intro_text: 'د. محمد أحمد محمد علي الصديق — رجلٌ عاش حياته في خدمة الناس، وأنار دروبهم بعلمه وإنسانيته. كان طبيبًا رحيمًا وإنسانًا نبيلًا، بذل حياته من أجل الآخرين. نُقدّم هذا المشروع وفاءً لروحه الطاهرة، ليبقى أثره الطيب جاريًا في كل قطرة ماء تروي عطشانًا.',
+    bank_account: '1414668',
+    account_holder: 'محمد مهدي أحمد مهدي',
+    background_color: '#F0F4F8',
+    surface_color: '#FFFFFF',
+    text_color: '#1A2B3C',
+    primary_action: '#1E64A0',
+    secondary_action: '#5A8FB4',
+    font_family: 'Noto Kufi Arabic',
+    font_size: 14
+  };
+
+  let currentPage = 'home';
+
+  function navigateTo(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.getElementById('page-' + page).classList.remove('fade-in');
+    void document.getElementById('page-' + page).offsetWidth;
+    document.getElementById('page-' + page).classList.add('fade-in');
+    
+    document.querySelectorAll('.nav-item').forEach((btn, i) => {
+      const pages = ['home', 'about', 'contribute'];
+      if (pages[i] === page) {
+        btn.classList.add('active-nav');
+        btn.style.color = 'var(--primary-action)';
+      } else {
+        btn.classList.remove('active-nav');
+        btn.style.color = 'var(--secondary-action)';
+      }
+    });
+    currentPage = page;
+    document.getElementById('app-wrapper').scrollTop = 0;
+  }
+
+  function copyAccountNumber() {
+    const acc = document.getElementById('account-number').textContent.trim();
+    navigator.clipboard.writeText(acc).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = '✓ تم النسخ';
+      btn.style.background = 'var(--primary-action)';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.innerHTML = '<i data-lucide="copy" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-left:4px;"></i> نسخ رقم الحساب';
+        btn.style.background = 'var(--bg-color)';
+        btn.style.color = 'var(--primary-action)';
+        lucide.createIcons();
+      }, 2000);
+    });
+  }
+
+  function updateProgress(config) {
+    const collected = parseInt(config.collected_amount) || 150000;
+    const total = parseInt(config.total_amount) || 500000;
+    const pct = Math.min(100, Math.round((collected / total) * 100));
+    document.getElementById('progress-bar').style.width = pct + '%';
+    document.getElementById('collected-display').textContent = collected.toLocaleString('ar-EG');
+    document.getElementById('total-display').textContent = total.toLocaleString('ar-EG');
+    document.getElementById('progress-percent').textContent = 'تم جمع ' + pct + '% من المبلغ المطلوب';
+  }
+
+  function applyColors(config) {
+    const root = document.documentElement;
+    root.style.setProperty('--bg-color', config.background_color || defaultConfig.background_color);
+    root.style.setProperty('--surface-color', config.surface_color || defaultConfig.surface_color);
+    root.style.setProperty('--text-color', config.text_color || defaultConfig.text_color);
+    root.style.setProperty('--primary-action', config.primary_action || defaultConfig.primary_action);
+    root.style.setProperty('--secondary-action', config.secondary_action || defaultConfig.secondary_action);
+    document.body.style.backgroundColor = 'var(--bg-color)';
+    document.body.style.color = 'var(--text-color)';
+  }
+
+  function applyFonts(config) {
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+    const stack = font + ', Noto Kufi Arabic, sans-serif';
+    document.body.style.fontFamily = stack;
+    document.body.style.fontSize = size + 'px';
+  }
+
+  // Element SDK
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        // Text
+        const title = config.site_title || defaultConfig.site_title;
+        document.getElementById('hero-title').innerHTML = 'قطرة وفاء للشهيد<br>' + title.split('\n').pop();
+        document.getElementById('intro-text').textContent = config.intro_text || defaultConfig.intro_text;
+        document.getElementById('account-number').textContent = config.bank_account || defaultConfig.bank_account;
+        document.getElementById('account-holder').textContent = config.account_holder || defaultConfig.account_holder;
+        
+        // Progress
+        updateProgress(config);
+        
+        // Colors
+        applyColors(config);
+        
+        // Fonts
+        applyFonts(config);
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+          { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['collected_amount', config.collected_amount || defaultConfig.collected_amount],
+        ['total_amount', config.total_amount || defaultConfig.total_amount],
+        ['intro_text', config.intro_text || defaultConfig.intro_text],
+        ['bank_account', config.bank_account || defaultConfig.bank_account],
+        ['account_holder', config.account_holder || defaultConfig.account_holder]
+      ])
+    });
+  }
+
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e7bd3b160354efe',t:'MTc3NTQyNjQ0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
